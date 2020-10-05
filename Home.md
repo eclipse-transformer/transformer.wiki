@@ -4,6 +4,7 @@ This wiki is for general Eclipse Transformer information.
 
 ## Release notes
 
+* [0.3.0](Release-Notes-0.3.0)
 * [0.2.0](Release-Notes-0.2.0)
 
 [Release Process](Release-Process)
