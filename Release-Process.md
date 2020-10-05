@@ -30,7 +30,7 @@ First, the `main` and `release` branch are prepared for a release cycle. The `ma
 
 During this period fixes are being made on `main`. If these fixes are deemed crucial enough to include in the current release cycle then they are _cherry picked_ on `release`. In principle, about once every other week a new release candidate is made available for the end users. 
 
-Every new RC is properly tagged in git repo from the `release` branch with V1.RC1, V1.RC2, etc.
+Every new RC is properly tagged in git repo from the `release` branch with V1-RC1, V1-RC2, etc.
 
 At the big day when the last RCx has been approved, the `release` branch is adjusted to not generate a snapshot but an actual _release_ without the SNAPSHOT qualifier. The branch is adjusted to generate V1, tagged and pushed. With the GitHub actions workflow, this will build the `release` branch and deploy to `staging`. After this release is approved, the releaser will closed and release the `staging` which will publish the release artifacts to `released` (Maven Central).
 
@@ -65,8 +65,8 @@ Prepare the `release` branch.
 
 ```script
 $ git checkout release
-$ git tag -s V1.RC1
-$ git push --force origin release V1.RC1
+$ git tag -s V1-RC1
+$ git push --force origin release V1-RC1
 ```
 
 * Verify that that the Wiki release notes are updated.
@@ -78,8 +78,8 @@ $ git push --force origin release V1.RC1
 ```script
 $ git checkout release
 $ git cherry-pick ...
-$ git tag -s V1.RCx
-$ git push origin release V1.RCx
+$ git tag -s V1-RCx
+$ git push origin release V1-RCx
 ```
 
 * Verify that that the Wiki release notes are updated.
