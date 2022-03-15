@@ -39,24 +39,24 @@ At the big day when the last RCx has been approved, the `release` branch is adju
 Make sure `main` is fully committed and it builds properly.
 
 ```script
-$ git checkout main
-$ git pull
+git checkout main
+git pull
 ```
 Set `release` branch to state of `main` branch.
 
 ```script
-$ git branch --force release main
+git branch --force release main
 ```
 
-* In `pom.xml` change `<revision>V1-SNAPSHOT</revision>` to `<revision>V2-SNAPSHOT</revision>`.
+* In `org.eclipse.transformer.parent/pom.xml` change `<revision>V1-SNAPSHOT</revision>` to `<revision>V2-SNAPSHOT</revision>`.
 
 Build `main` and push:
 
 ```script
-$ git add .
-$ git commit -m "build: Start V2 stream"
-$ ./mvnw clean install
-$ git push origin main
+git add .
+git commit -m "build: Start V2 stream"
+./mvnw clean install
+git push origin main
 ```
 
 * Create a new V2 release notes wiki `Release Notes V2` page, e.g. https://github.com/eclipse/transformer/wiki/Release-Notes-V2. Don't forget to add this to the wiki home page.
@@ -64,9 +64,9 @@ $ git push origin main
 Prepare the `release` branch.
 
 ```script
-$ git checkout release
-$ git tag -s V1-RC1
-$ git push --force origin release V1-RC1
+git checkout release
+git tag -s V1-RC1
+git push --force origin release V1-RC1
 ```
 
 * Verify that that the Wiki release notes are updated.
@@ -76,10 +76,10 @@ $ git push --force origin release V1-RC1
 * When there are changes on `main` that should be incorporated on the next release candidate they should be cherry picked onto `release`. 
 
 ```script
-$ git checkout release
-$ git cherry-pick ...
-$ git tag -s V1-RCx
-$ git push origin release V1-RCx
+git checkout release
+git cherry-pick ...
+git tag -s V1-RCx
+git push origin release V1-RCx
 ```
 
 * Verify that that the Wiki release notes are updated.
@@ -87,26 +87,26 @@ $ git push origin release V1-RCx
 ## Release
 
 ```script
-$ git checkout release
+git checkout release
 ```
 
-* Remove `-SNAPSHOT` from `<revision>V1-SNAPSHOT</revision>` in `pom.xml`.
+* Remove `-SNAPSHOT` from `<revision>V1-SNAPSHOT</revision>` in `org.eclipse.transformer.parent/pom.xml`.
 
 ```script
-$ git add .
-$ git commit -m "Release V1"
-$ git tag -s V1
-$ git push origin release V1
+git add .
+git commit -m "Release V1"
+git tag -s V1
+git push origin release V1
 ```
 
 After the push, the release will be built and released into the `staging` repository. 
 
+* The releaser must then review the `staging` to ensure the release is as expected. If ok, then the releaser must close and release the staging repository to complete the release process.
+
 * Go to `https://github.com/eclipse/transformer/releases/tag/V1` and create a GitHub Release for the `V1` tag. Set the release title to:
 
-`Eclipse Transformer V1`
+  `Eclipse Transformer V1`
 
-and set the description to include a link the the release wiki page 
+  and set the description to include a link the the release wiki page 
 
-`See [Release Notes](https://github.com/eclipse/transformer/wiki/Release-Notes-V1).`
-
-* The releaser must then review the `staging` to ensure the release is as expected. If ok, then the releaser must close and release the staging repository to complete the release process.
+  `See [Release Notes](https://github.com/eclipse/transformer/wiki/Release-Notes-V1).`
