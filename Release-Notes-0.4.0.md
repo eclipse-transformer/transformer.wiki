@@ -1,3 +1,5 @@
 Eclipse Transformer 0.4.0
 
-* TBD
+* Major refactoring of API and projects. The org.eclipse.transformer artifact is now a proper library with all CLI aspects moved to the cli project.
+* All output is done through logging which leaves the library user in control.
+* Maven plugin changes to use a typical maven plugin artifact name: `transformer-maven-plugin`. (More changes will be coming for the maven plugin.)
